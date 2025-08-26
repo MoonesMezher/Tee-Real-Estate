@@ -18,7 +18,7 @@
         }
         body {
             font-family: 'Roboto', sans-serif;
-            overflow-x: hidden;
+            width: 100%;
         }
         .hero-pattern {
             background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1176&q=80');
@@ -80,14 +80,11 @@
                 flex-direction: column;
                 padding: 2rem;
                 box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-                transform: translateY(-100%);
-                opacity: 0;
                 transition: transform 0.3s ease, opacity 0.3s ease;
                 pointer-events: none;
             }
             .nav-links.active {
                 transform: translateY(0);
-                opacity: 1;
                 pointer-events: all;
             }
         }
@@ -104,7 +101,7 @@
 </head>
 <body class="bg-gray-50">
     <!-- Navigation -->
-    <nav class="bg-white shadow-lg fixed w-full z-50">
+    <nav x-data="{ open: false }" class="bg-white shadow-lg fixed w-full z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20">
                 <div class="flex items-center">
@@ -127,7 +124,7 @@
                 
                 <!-- Mobile menu button -->
                 <div class="md:hidden flex items-center">
-                    <div class="hamburger">
+                    <div class="hamburger" @click="open = !open">
                         <svg class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
                         </svg>
@@ -137,7 +134,7 @@
         </div>
         
         <!-- Mobile Menu -->
-        <div class="md:hidden nav-links">
+        <div class="nav-links" x-show="open">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                 <a href="#" class="block px-3 py-2 text-blue-600 font-medium">Home</a>
                 <a href="#properties" class="block px-3 py-2 text-gray-700 hover:text-blue-600 font-medium">Properties</a>
@@ -288,7 +285,7 @@
     <section id="about" class="py-16 bg-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="md:flex items-center justify-between">
-                <div class="md:w-1/2 mb-10 md:mb-0 slide-in-left">
+                <div class="md:w-1/2 mb-10 md:mb-0">
                     <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">About Tee Real Estate</h2>
                     <p class="text-gray-600 mb-4">Tee Real Estate has been a trusted name in the UAE property market for over 15 years. We specialize in luxury properties across all seven Emirates.</p>
                     <p class="text-gray-600 mb-4">Our team of experienced agents provides personalized service to help you find your dream home or make a sound investment in the UAE's dynamic real estate market.</p>
@@ -308,9 +305,9 @@
                     </ul>
                     <a href="#contact" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition transform hover:scale-105">Get in Touch</a>
                 </div>
-                <div class="md:w-1/2 md:pl-12 slide-in-right">
+                <div class="md:w-1/2 md:pl-12">
                     <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1073&q=80" 
-                         alt="Professional real estate agents" class="rounded-xl shadow-lg">
+                        alt="Professional real estate agents" class="rounded-xl shadow-lg">
                 </div>
             </div>
         </div>
